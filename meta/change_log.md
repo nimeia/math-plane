@@ -24,3 +24,5 @@
 - 更新 `discussions/index.yaml`，登记生命与得分连击讨论条目。
 - 新增讨论记录 `discussions/achievement_hints.yaml`，规划成就分类、条件与提示节奏。
 - 更新 `discussions/index.yaml`，登记成就与提示系统讨论条目。
+- 新增讨论记录 `discussions/audio_feedback.yaml`，整理背景音乐与音效管理方案。
+- 更新 `discussions/index.yaml`，登记音频反馈讨论条目。
