@@ -20,3 +20,5 @@
 - 更新 `discussions/index.yaml`，登记目标下落机制讨论条目。
 - 新增讨论记录 `discussions/stage_flow_difficulty.yaml`，规划关卡节奏与动态难度调节。
 - 更新 `discussions/index.yaml`，登记关卡节奏与难度调节讨论条目。
+- 新增讨论记录 `discussions/life_score_combo.yaml`，梳理生命容错、计分与连击系统。
+- 更新 `discussions/index.yaml`，登记生命与得分连击讨论条目。

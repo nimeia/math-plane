@@ -44,3 +44,8 @@ discussions:
     文件: stage_flow_difficulty.yaml
     更新时间: 2025-10-31
     摘要: 章节节奏、波次类型与动态难度调节规则。
+  - id: DP-10
+    标题: 生命与得分连击
+    文件: life_score_combo.yaml
+    更新时间: 2025-10-31
+    摘要: 生命容错、计分权重与连击系统设计。
