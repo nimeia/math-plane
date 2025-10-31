@@ -12,3 +12,7 @@
 - 更新 `discussions/index.yaml`，登记算术题生成策略讨论条目。
 - 新增讨论记录 `discussions/ui_visual_feedback.yaml`，整理 UI 布局、反馈动画与无障碍方案。
 - 更新 `discussions/index.yaml`，登记 UI 与视觉反馈讨论条目。
+- 新增讨论记录 `discussions/answer_selector.yaml`，梳理答案选择交互与输入节流策略。
+- 更新 `discussions/index.yaml`，补登记答案选择条目并调整编号。
+- 新增讨论记录 `discussions/laser_controller.yaml`，规划激光发射、命中与反馈逻辑。
+- 更新 `discussions/index.yaml`，登记激光控制讨论条目并更新索引顺序。

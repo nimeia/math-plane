@@ -1,0 +1,56 @@
+laser_controller:
+  范围: 负责激光从准备、发射到命中的全流程控制，协调动画、碰撞与反馈。
+  组件结构:
+    - LaserEmitter: 激光发射器，管理位置、朝向、冷却与能量槽。
+    - LaserProjectile: 激光实体，包含轨迹函数、速度、碰撞体积。
+    - CollisionResolver: 命中检测模块，计算与目标的交汇、误差容忍。
+    - EffectCoordinator: 统一调度特效、音效、震动等反馈资源。
+    - CooldownManager: 控制全局与连击冷却时间，支持多段激光或蓄力。
+  状态机:
+    - standby: 待命，等待 `selection_locked` 信号。
+    - charging: 预热 120ms，显示充能光效，禁止重复发射。
+    - firing: 激光按轨迹前进，绑定帧更新。
+    - resolving:
+        - hit: 命中目标，触发成功反馈。
+        - miss: 目标消失或偏移，触发落空反馈。
+    - recovery: 回收激光实体，重置冷却，广播 `on_ready`。
+  轨迹配置:
+    - 默认线性射线：时长 250ms，匀速运动。
+    - 高难度模式：支持加速/减速、曲线（贝塞尔）或拖尾延迟。
+    - 目标移动修正：实时读取 `falling-targets` 提供的目标位置，进行插值追踪。
+    - 低性能模式：启用简化轨迹（缩减粒子、关闭光晕）。
+  命中判定:
+    - 使用 AABB + 圆形混合检测，容许 ±4px 误差。
+    - 若目标被提前销毁（例如其他特效），触发 `on_miss(reason=expired)`。
+    - 支持多目标模式（未来扩展），collision resolver 可接收目标列表。
+    - 判定完成后，将结果回传给 `core_gameplay_flow` 与 `reward_system`。
+  特效与反馈:
+    - 发射: 光束拉伸 + 尾焰粒子，伴随升调音效。
+    - 命中成功: 目标碎裂动画、光点回收、短震动（40ms）。
+    - 命中失败: 红色爆闪、低沉音效、长震动（120ms）。
+    - 落空: 激光散射消失，提示文本“偏离目标”。
+    - 支持皮肤: 通过配置切换不同色彩、粒子样式。
+  性能优化:
+    - Projectile 与特效均采用对象池；回收时间 300ms 内完成。
+    - 粒子系统允许动态降级；在帧率 <50fps 时自动启用。
+    - 预先批量载入贴图与音效，避免实时加载卡顿。
+  联动接口:
+    - 输入事件:
+        - `selection_locked(option_id, target_ref)` 来自 `answer_selector`。
+        - `targets_update(target_id, position)` 来自 `falling-targets`。
+        - `cooldown_override(params)` 来自 `reward_system` 或道具效果。
+    - 输出事件:
+        - `on_hit(target_id, timestamp)`。
+        - `on_miss(target_id, reason)`。
+        - `on_ready()` 当冷却结束，可再次发射。
+    - 与 `audio_feedback` 同步播放音效，与 `feedback` 模块同步震动。
+  容错策略:
+    - 判定延迟 >100ms 时，激光停留在目标上方并显示加载提示。
+    - 网络/同步异常时，可切换到本地判定并记录告警日志。
+    - 若存在多次连续 miss，向 `life-logic` 报告以触发保底提示。
+  测试要点:
+    - 连续发射与连击：确保冷却与特效状态正确重置。
+    - 多目标/高速下落场景：验证命中精度与轨迹追踪。
+    - 低帧率模拟：特效降级与碰撞判定仍然可靠。
+    - 与输入同步：在 `charging/firing` 阶段阻断新输入，防止竞态。
+    - 皮肤切换：动态替换资源时是否出现残影或内存泄漏。
