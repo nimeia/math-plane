@@ -1,0 +1,112 @@
+---
+metadata:
+  task_id: math-shooter-001
+  author: Analyst
+  updated_at: 2025-10-31
+  status: draft
+
+feature_outline:
+  gameplay_core:
+    - 題目生成
+    - 答案選擇
+    - 激光射擊
+    - 目標下落
+  progression_system:
+    - 關卡節奏
+    - 難度調整
+    - 生命機制
+  scoring_rewards:
+    - 得分計算
+    - 連擊加成
+    - 成就提示
+  feedback_presentation:
+    - HUD顯示
+    - 動畫特效
+    - 音效反饋
+  accessibility_support:
+    - 語音朗讀開關
+    - 色彩對比模式
+    - 操作提示
+  content_management:
+    - 題庫配置
+    - 資源包管理
+    - 本地化支持
+  system_support:
+    - 設定菜單
+    - 存檔選項
+    - 說明指引
+
+feature_breakdown:
+  gameplay_core:
+    - key: problem-generator
+      focus: "題目生成模組（算式組合、答案干擾項、規則配置）"
+      deliverables: ["生成API", "可測試的題庫策略", "配置讀取"]
+    - key: answer-selector
+      focus: "答案選擇UI與事件分派（點擊/觸控）"
+      deliverables: ["答案面板元件", "點擊回饋", "輸入節流"]
+    - key: laser-controller
+      focus: "激光射擊與命中判定（動畫軌跡、碰撞檢測）"
+      deliverables: ["激光渲染", "碰撞邏輯", "命中回調"]
+    - key: falling-targets
+      focus: "下落目標行為（生成、運動曲線、銷毀）"
+      deliverables: ["實體管理器", "運動物理", "回收機制"]
+  progression_system:
+    - key: stage-flow
+      focus: "關卡或波次節奏控制（時間軸、速度增長）"
+      deliverables: ["波次配置", "節奏控制器", "事件鉤子"]
+    - key: difficulty-scaler
+      focus: "難度調整規則（題目範圍、同時目標數、速度）"
+      deliverables: ["難度曲線定義", "調整算法", "配置熱更新"]
+    - key: life-logic
+      focus: "生命或容錯機制（扣減、恢復、結算）"
+      deliverables: ["生命狀態機", "UI綁定", "遊戲結束事件"]
+  scoring_rewards:
+    - key: scoring-core
+      focus: "核心得分規則（命中、連續答對、難度系數）"
+      deliverables: ["計分服務", "事件觸發", "測試案例"]
+    - key: combo-system
+      focus: "連擊計算與緩衝（時間窗口、倍率）"
+      deliverables: ["連擊計時器", "倍率表", "回饋鉤子"]
+    - key: achievement-hints
+      focus: "成就或提示觸發（三連擊、無失誤等）"
+      deliverables: ["成就條件表", "提示彈窗", "本地化文案"]
+  feedback_presentation:
+    - key: hud-display
+      focus: "HUD資訊展示（分數、生命、波次、連擊）"
+      deliverables: ["HUD組件", "資料綁定", "狀態同步"]
+    - key: fx-visual
+      focus: "命中/失誤動畫特效（粒子、震動）"
+      deliverables: ["動畫資源掛載", "播放控制", "效能調優"]
+    - key: audio-feedback
+      focus: "音效播放與管理（背景音樂、激光、提示）"
+      deliverables: ["音頻資源載入", "播放隊列", "靜音設定"]
+  accessibility_support:
+    - key: narration-toggle
+      focus: "題目語音朗讀開關與播放"
+      deliverables: ["語音資源", "開關UI", "播放節奏"]
+    - key: color-contrast
+      focus: "高對比配色與可視化提示"
+      deliverables: ["主題配置", "狀態切換", "無障礙檢查"]
+    - key: assist-prompts
+      focus: "操作提示與新手引導提示層"
+      deliverables: ["引導步驟配置", "提示渲染", "跳過邏輯"]
+  content_management:
+    - key: problem-config
+      focus: "題庫與規則配置文件（JSON/YAML）"
+      deliverables: ["配置結構", "載入工具", "驗證腳本"]
+    - key: asset-bundles
+      focus: "美術音效資源打包與版本管理"
+      deliverables: ["資源目錄約定", "打包腳本", "資源Fallback"]
+    - key: localization
+      focus: "多語系文本管理與切換"
+      deliverables: ["文案字典", "切換接口", "i18n測試"]
+  system_support:
+    - key: settings-menu
+      focus: "設定面板（音量、語言、難度、輔助開關）"
+      deliverables: ["設定UI頁面", "狀態存儲", "重置功能"]
+    - key: save-system
+      focus: "本地存檔/進度保存（瀏覽器存儲）"
+      deliverables: ["存檔模型", "序列化工具", "版本兼容"]
+    - key: help-guide
+      focus: "說明指引或簡易教程入口"
+      deliverables: ["說明頁面", "互動示例（可選）", "文檔鏈接"]

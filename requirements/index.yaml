@@ -1,0 +1,6 @@
+---
+requirements:
+  - id: math-shooter-001
+    name: "兩位數加減法激光射擊功能規劃"
+    path: ./math_shooter_features.yaml
+    status: draft
