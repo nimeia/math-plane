@@ -18,3 +18,5 @@
 - 更新 `discussions/index.yaml`，登记激光控制讨论条目并更新索引顺序。
 - 新增讨论记录 `discussions/falling_targets.yaml`，明确目标生成、轨迹与回收机制。
 - 更新 `discussions/index.yaml`，登记目标下落机制讨论条目。
+- 新增讨论记录 `discussions/stage_flow_difficulty.yaml`，规划关卡节奏与动态难度调节。
+- 更新 `discussions/index.yaml`，登记关卡节奏与难度调节讨论条目。
