@@ -69,3 +69,8 @@ discussions:
     文件: content_management.yaml
     更新时间: 2025-10-31
     摘要: 题库配置、资源打包与本地化工具链设计。
+  - id: DP-15
+    标题: 系统支撑能力
+    文件: system_support.yaml
+    更新时间: 2025-10-31
+    摘要: 设置菜单、存档体系与说明指引的支撑方案。
