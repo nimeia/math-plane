@@ -49,3 +49,8 @@ discussions:
     文件: life_score_combo.yaml
     更新时间: 2025-10-31
     摘要: 生命容错、计分权重与连击系统设计。
+  - id: DP-11
+    标题: 成就与提示系统
+    文件: achievement_hints.yaml
+    更新时间: 2025-10-31
+    摘要: 成就分类、条件树、提示节奏与奖励联动方案。

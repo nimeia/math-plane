@@ -22,3 +22,5 @@
 - 更新 `discussions/index.yaml`，登记关卡节奏与难度调节讨论条目。
 - 新增讨论记录 `discussions/life_score_combo.yaml`，梳理生命容错、计分与连击系统。
 - 更新 `discussions/index.yaml`，登记生命与得分连击讨论条目。
+- 新增讨论记录 `discussions/achievement_hints.yaml`，规划成就分类、条件与提示节奏。
+- 更新 `discussions/index.yaml`，登记成就与提示系统讨论条目。
