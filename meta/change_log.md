@@ -16,3 +16,5 @@
 - 更新 `discussions/index.yaml`，补登记答案选择条目并调整编号。
 - 新增讨论记录 `discussions/laser_controller.yaml`，规划激光发射、命中与反馈逻辑。
 - 更新 `discussions/index.yaml`，登记激光控制讨论条目并更新索引顺序。
+- 新增讨论记录 `discussions/falling_targets.yaml`，明确目标生成、轨迹与回收机制。
+- 更新 `discussions/index.yaml`，登记目标下落机制讨论条目。
