@@ -59,3 +59,8 @@ discussions:
     文件: audio_feedback.yaml
     更新时间: 2025-10-31
     摘要: 背景音乐切换、音效分层与无障碍音频支持策略。
+  - id: DP-13
+    标题: 辅助功能支持
+    文件: accessibility_support.yaml
+    更新时间: 2025-10-31
+    摘要: 语音朗读、色弱模式与操作引导的整体方案。
