@@ -64,3 +64,8 @@ discussions:
     文件: accessibility_support.yaml
     更新时间: 2025-10-31
     摘要: 语音朗读、色弱模式与操作引导的整体方案。
+  - id: DP-14
+    标题: 内容管理流程
+    文件: content_management.yaml
+    更新时间: 2025-10-31
+    摘要: 题库配置、资源打包与本地化工具链设计。

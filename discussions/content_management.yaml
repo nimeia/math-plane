@@ -1,0 +1,32 @@
+content_management:
+  范围: 题库配置、资产打包与本地化流程。
+  题库配置 (problem-config):
+    - 数据结构: YAML/JSON，字段包含 `id`, `chapter`, `difficulty`, `operands`, `operator`, `answers`, `tags`, `locale`.
+    - 版本控制: 使用语义化版本与 `revision` 字段，支持错题补丁文件 `{date}_patch.yaml`。
+    - 配置分层: 基础题库 + 模式增量（无尽/易错题专属）。
+    - 校验工具: CLI 命令 `npm run validate:problems`，检查重复、题目合法性、干扰项范围。
+    - 预编译缓存: 生成 `problem_cache.json`，用于快速加载，包含哈希校验。
+    - 提交流程: 设定 PR 模板，要求附带验证报告；运营补充题库需通过脚本导入。
+  资产打包 (asset-bundles):
+    - 目录结构: `assets/core/`（必需资源）、`assets/expansion/`（可选）、`assets/temp/`（活动）。
+    - 命名规范: `type_category_name@scale.ext`，并维护 `assets_manifest.json`。
+    - 打包脚本: `npm run build:assets`，生成带哈希的 bundle，含依赖、尺寸、版本。
+    - 发布策略: 支持增量更新（根据 manifest 对比），提供回滚机制。
+    - 缓存策略: CDN + 本地缓存，配置有效期；提供资源缺失回退（默认资源）。
+    - 安全校验: 校验资源文件大小、格式、哈希，防止篡改。
+  本地化 (localization):
+    - 文案结构: `i18n/{lang}.yaml`，采用 key-value，支持占位符 `{player}`、复数规则。
+    - 翻译流程: 文案提取脚本、翻译文件导入、审校标记、状态字段（draft/reviewed/approved）。
+    - 运行时: 支持热切换语言，缓存翻译字典；未翻译文本记录至 `i18n_missing.log`。
+    - 校验工具: `npm run validate:i18n`，检测缺失 key、重复 key、占位符一致性。
+    - 上下文化: 提供上下文注释与截图链接，帮助翻译。
+  工具链与流程:
+    - CI 集成: 在 PR/CICD 中执行 `validate:problems`, `build:assets`, `validate:i18n`。
+    - Git 钩子: pre-commit 检查资源命名与缺失翻译；pre-push 运行核心校验。
+    - 文档规范: 在 `/docs/content_guidelines.md` 记录提交流程、命名约定。
+  测试要点:
+    - 题库加载: 大批量题目是否在 100ms 内解析；错题补丁是否覆盖生效。
+    - 资源回退: 缺失资源是否回退至默认，且日志记录。
+    - 语言切换: UI/语音/字幕是否同步切换，文本是否溢出。
+    - 数据一致性: manifest 与实际资源是否一致；哈希校验是否通过。
+    - 热更新: 动态替换题库或文案时，缓存与运行态能否正确刷新。

@@ -28,3 +28,5 @@
 - 更新 `discussions/index.yaml`，登记音频反馈讨论条目。
 - 新增讨论记录 `discussions/accessibility_support.yaml`，规划语音朗读、色弱模式与引导。
 - 更新 `discussions/index.yaml`，登记辅助功能支持讨论条目。
+- 新增讨论记录 `discussions/content_management.yaml`，设计题库配置、资产打包与本地化流程。
+- 更新 `discussions/index.yaml`，登记内容管理流程讨论条目。
